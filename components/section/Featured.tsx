@@ -34,6 +34,7 @@ export default function Featured() {
                 height={800}
                 className="featured-image"
                 priority={it.id === 1}
+                style={{ width: "100%", height: "100%" }}
               />
             </div>
           ))}
