@@ -20,6 +20,21 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
   overflow-x: hidden;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+html {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
 }
 
 .footer-shell {
@@ -292,8 +307,6 @@ body {
 .hero-shell {
   position: relative;
   min-height: 100vh;
-  overflow-x: hidden;
-  overflow-y: visible;
   padding: 20px 30px 38px;
 }
 
