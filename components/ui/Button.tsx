@@ -1,27 +1,46 @@
-"use client";
+import type {
+	AnchorHTMLAttributes,
+	ButtonHTMLAttributes,
+	ReactNode,
+} from "react";
 
-import Link from "next/link";
-import React from "react";
+type SharedProps = {
+	children: ReactNode;
+	className?: string;
+};
 
-type Props = React.PropsWithChildren<{
-  href?: string;
-  className?: string;
-}>;
+type AnchorButtonProps = SharedProps &
+	Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
+		href: string;
+	};
 
-export default function Button({ href, children, className }: Props) {
-  const base = "btn" + (className ? ` ${className}` : "");
+type NativeButtonProps = SharedProps &
+	Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+		href?: undefined;
+	};
 
-  if (href) {
-    return (
-      <Link href={href} className={base}>
-        {children}
-      </Link>
-    );
-  }
+type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
-  return (
-    <button type="button" className={base}>
-      {children}
-    </button>
-  );
+const baseClasses =
+	"inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-[0.625rem] font-semibold uppercase tracking-[0.38em] text-white shadow-[0_18px_35px_rgba(0,0,0,0.18)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2";
+
+export default function Button(props: ButtonProps) {
+	const { children, className = "", ...rest } = props;
+	const mergedClassName = `${baseClasses} ${className}`.trim();
+
+	if ("href" in props) {
+		const { href, target, rel, ...anchorProps } = rest as AnchorButtonProps;
+
+		return (
+			<a href={href} target={target} rel={rel} className={mergedClassName} {...anchorProps}>
+				{children}
+			</a>
+		);
+	}
+
+	return (
+		<button type="button" className={mergedClassName} {...(rest as NativeButtonProps)}>
+			{children}
+		</button>
+	);
 }
