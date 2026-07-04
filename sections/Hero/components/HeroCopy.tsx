@@ -1,0 +1,33 @@
+import Image from "next/image";
+
+export default function HeroCopy() {
+	return (
+		<div className="hero-copy">
+			<h1>
+				Basta
+				<br />
+				Taglineee
+				<br />
+				Dito
+				<br />
+				Ahhh
+			</h1>
+
+			<p>
+				CTA questions here blablablablabablbalblbabalbab
+				<br />
+				lalbblata blablablalbalbla
+			</p>
+
+			<a className="hero-start-button" href="#">
+				<Image
+					src="/icons/megaphone_icon.png"
+					alt="Megaphone"
+					width={16}
+					height={16}
+				/>
+				Start a project
+			</a>
+		</div>
+	);
+}
