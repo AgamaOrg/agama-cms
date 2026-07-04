@@ -4,7 +4,7 @@ export default function HeroVisual() {
 	return (
 		<div className="hero-collage-wrap" aria-hidden="true">
 			<svg
-				className="hero-collage-svg"
+				className="hero-collage-svg hero-anim hero-anim--visual"
 				viewBox="0 0 620 640"
 				role="presentation"
 			>
@@ -40,10 +40,10 @@ export default function HeroVisual() {
 				/>
 			</svg>
 
-			<span className="dot dot-green" />
-			<span className="dot dot-blue" />
-			<span className="dot dot-orange-1" />
-			<span className="dot dot-orange-2" />
+			<span className="dot dot-green hero-anim hero-anim--dot-1" />
+			<span className="dot dot-blue hero-anim hero-anim--dot-2" />
+			<span className="dot dot-orange-1 hero-anim hero-anim--dot-3" />
+			<span className="dot dot-orange-2 hero-anim hero-anim--dot-4" />
 		</div>
 	);
 }

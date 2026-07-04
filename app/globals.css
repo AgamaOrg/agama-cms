@@ -20,25 +20,32 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
   overflow-x: hidden;
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 body::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+  display: none;
+  /* Chrome, Safari and Opera */
 }
 
 html {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 html::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+  display: none;
+  /* Chrome, Safari and Opera */
 }
 
 .footer-shell {
   padding: 48px 30px 24px;
+  background: #ffffff;
 }
 
 .footer-inner {
@@ -192,10 +199,10 @@ html::-webkit-scrollbar {
   margin: 0;
   color: #2d2f33;
   max-width: 8.7ch;
-  font-size: clamp(36px, 4vw, 54px);
+  font-size: clamp(36px, 4.2vw, 54px);
   line-height: 0.98;
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 
 .testimony-controls {
@@ -308,6 +315,7 @@ html::-webkit-scrollbar {
   position: relative;
   min-height: 100vh;
   padding: 20px 30px 38px;
+  background: #fcf9f8;
 }
 
 .hero-map {
@@ -348,7 +356,7 @@ html::-webkit-scrollbar {
   border-radius: 99px;
 }
 
-.hero-menu-toggle span + span {
+.hero-menu-toggle span+span {
   margin-top: 5px;
 }
 
@@ -761,7 +769,7 @@ html::-webkit-scrollbar {
 /* Featured section styles */
 .featured-shell {
   padding: 64px 30px 72px;
-  background: #ffffff;
+  background: #fcf9f8;
 }
 
 .featured-inner {
@@ -781,9 +789,10 @@ html::-webkit-scrollbar {
 
 .featured-title {
   margin: 0;
-  font-size: clamp(30px, 4.2vw, 48px);
+  font-size: clamp(36px, 4.2vw, 54px);
   line-height: 0.95;
   font-weight: 800;
+  letter-spacing: -0.04em;
   color: #24262a;
 }
 
@@ -841,5 +850,165 @@ html::-webkit-scrollbar {
 
   .contact-greet-shell {
     padding: 56px 24px 64px;
+  }
+}
+
+/* ============================================================
+   HERO ENTRANCE ANIMATIONS
+   All use transform + opacity only → GPU composited, zero jank
+   ============================================================ */
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes hero-dot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) translateY(4px);
+  }
+
+  60% {
+    transform: scale(1.25) translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Base: establish compositing layer, initial state is handled by animation fill-mode:both (FROM keyframe) */
+.hero-anim {
+  will-change: transform, opacity;
+}
+
+/* H1 — first in */
+.hero-anim--h1 {
+  animation: hero-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+/* Paragraph — second */
+.hero-anim--p {
+  animation: hero-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* CTA button — third */
+.hero-anim--btn {
+  animation: hero-fade-up 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+/* Visual collage — slides in from right */
+.hero-anim--visual {
+  animation: hero-slide-right 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+/* Decorative dots — pop in staggered */
+.hero-anim--dot-1 {
+  animation: hero-dot-pop 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.56s both;
+}
+
+.hero-anim--dot-2 {
+  animation: hero-dot-pop 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.66s both;
+}
+
+.hero-anim--dot-3 {
+  animation: hero-dot-pop 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.76s both;
+}
+
+.hero-anim--dot-4 {
+  animation: hero-dot-pop 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.84s both;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL SYSTEM
+   - .scroll-reveal is the observer root
+   - .sr-child elements start hidden and transition in
+   - data-revealed="true" is set by useScrollReveal hook
+   ============================================================ */
+
+@keyframes sr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Children start hidden */
+.scroll-reveal .sr-child {
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: transform, opacity;
+}
+
+/* When .revealed is added by React state, animate children in */
+.scroll-reveal.revealed .sr-child {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Stagger delays — baked into the animation shorthand per child */
+.scroll-reveal.revealed .sr-child--1 {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.scroll-reveal.revealed .sr-child--2 {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.scroll-reveal.revealed .sr-child--3 {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.scroll-reveal.revealed .sr-child--4 {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+}
+
+.scroll-reveal.revealed .sr-child--5 {
+  animation: sr-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+
+/* Reduced-motion: skip transform, just show */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal .sr-child {
+    transform: none;
+    opacity: 1;
+  }
+
+  .scroll-reveal.revealed .sr-child {
+    animation: none;
+    opacity: 1;
   }
 }

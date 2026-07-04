@@ -1,4 +1,7 @@
+"use client";
+
 import Button from "@/components/ui/Button";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 type ServiceRow = {
   number: string;
@@ -76,17 +79,20 @@ const services: ServiceRow[] = [
 ];
 
 export default function Services() {
+  const [ref, isRevealed] = useScrollReveal<HTMLElement>();
+
   return (
     <section
+      ref={ref}
       id="services"
-      className="relative overflow-hidden bg-white px-6 py-16 text-zinc-950 sm:px-8 lg:px-12 lg:py-24"
+      className={`relative overflow-hidden bg-white px-6 py-16 text-zinc-950 sm:px-8 lg:px-12 lg:py-24 scroll-reveal${isRevealed ? " revealed" : ""}`}
     >
       <div className="mx-auto w-full max-w-7xl">
-        <header className="mx-auto max-w-3xl text-center">
+        <header className="mx-auto max-w-3xl text-center sr-child sr-child--1">
           <p className="text-[0.68rem] font-semibold tracking-[0.5em] text-[#f5a55c]">
             {eyebrow}
           </p>
-          <h2 className="mt-2 text-[clamp(2.45rem,5vw,4.7rem)] font-semibold tracking-[-0.08em] text-zinc-900">
+          <h2 className="mt-2 text-[clamp(36px,4.2vw,54px)] font-extrabold leading-[0.95] tracking-[-0.04em] text-zinc-900">
             {heading}
           </h2>
         </header>
@@ -101,8 +107,8 @@ export default function Services() {
           </div>
 
           <ol className="space-y-12 lg:space-y-16">
-            {services.map((service) => (
-              <li key={service.number} className="relative w-full">
+            {services.map((service, i) => (
+              <li key={service.number} className={`relative w-full sr-child sr-child--${i + 2}`}>
                 <div className="relative grid items-center gap-8 lg:min-h-80 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                   {service.imagePosition === "left" ? (
                     <>

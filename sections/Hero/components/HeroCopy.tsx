@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function HeroCopy() {
 	return (
 		<div className="hero-copy">
-			<h1>
+			<h1 className="hero-anim hero-anim--h1">
 				Basta
 				<br />
 				Taglineee
@@ -13,13 +13,13 @@ export default function HeroCopy() {
 				Ahhh
 			</h1>
 
-			<p>
+			<p className="hero-anim hero-anim--p">
 				CTA questions here blablablablabablbalblbabalbab
 				<br />
 				lalbblata blablablalbalbla
 			</p>
 
-			<a className="hero-start-button" href="#">
+			<a className="hero-start-button hero-anim hero-anim--btn" href="#">
 				<Image
 					src="/icons/megaphone_icon.png"
 					alt="Megaphone"

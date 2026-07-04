@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useScrollReveal } from "@/hooks/useScrollReveal"
 
 interface Testimonial {
   quote: string
@@ -41,6 +42,7 @@ const testimonials: Testimonial[] = [
 export default function Testimony() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
+  const [sectionRef, isRevealed] = useScrollReveal<HTMLElement>()
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const t = testimonials[index]
@@ -79,17 +81,17 @@ export default function Testimony() {
   }
 
   return (
-    <section className="testimony-shell" aria-labelledby="testimony-title">
+    <section ref={sectionRef} className={`testimony-shell scroll-reveal${isRevealed ? " revealed" : ""}`} aria-labelledby="testimony-title">
       <div className="testimony-inner">
         <div className="testimony-copy">
-          <p className="testimony-eyebrow">WORDS FROM CLIENTS</p>
-          <h2 id="testimony-title" className="testimony-title">
+          <p className="testimony-eyebrow sr-child sr-child--1">WORDS FROM CLIENTS</p>
+          <h2 id="testimony-title" className="testimony-title sr-child sr-child--2">
             Trust is the foundation
             <br />
             of every masterpiece.
           </h2>
 
-          <div className="testimony-controls" aria-label="Testimonial navigation">
+          <div className="testimony-controls sr-child sr-child--3" aria-label="Testimonial navigation">
             <button
               type="button"
               className="testimony-control"
