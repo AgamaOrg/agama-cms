@@ -9,7 +9,7 @@ const menuItems = [
 	{ label: "Home", href: "/" },
 	{ label: "About", href: "/about" },
 	{ label: "Projects", href: "#" },
-	{ label: "Blogs", href: "#" },
+	{ label: "Blogs", href: "/blogs" },
 	{ label: "Contact", href: "#" },
 ];
 
