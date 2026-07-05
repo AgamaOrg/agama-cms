@@ -11,7 +11,7 @@ const menuItems = [
 	{ label: "Projects", href: "/projects" },
 
 	{ label: "Blogs", href: "/blogs" },
-	{ label: "Contact", href: "#" },
+	{ label: "Contact", href: "/contact" },
 ];
 
 const koho = KoHo({
