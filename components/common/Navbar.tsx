@@ -8,7 +8,8 @@ import { Koh_Santepheap, KoHo } from "next/font/google";
 const menuItems = [
 	{ label: "Home", href: "/" },
 	{ label: "About", href: "/about" },
-	{ label: "Projects", href: "#" },
+	{ label: "Projects", href: "/projects" },
+
 	{ label: "Blogs", href: "/blogs" },
 	{ label: "Contact", href: "#" },
 ];

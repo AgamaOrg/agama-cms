@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import ProjectCard from "@/components/ui/ProjectCard";
 
 export default function Featured() {
   const [ref, isRevealed] = useScrollReveal<HTMLElement>();
@@ -30,19 +31,13 @@ export default function Featured() {
 
         <div className="featured-grid sr-child sr-child--3" role="list">
           {items.map((it) => (
-            <div
-              className={`featured-item featured-item--${it.size}`}
-              key={it.id}
-              role="listitem"
-            >
-              <Image
+            <div key={it.id} role="listitem" className={`featured-item featured-item--${it.size}`}>
+              <ProjectCard
+                title={it.title}
                 src={it.src}
-                alt={it.title}
-                width={1200}
-                height={800}
-                className="featured-image"
+                variant={it.size === "large" ? "wide" : "default"}
                 priority={it.id === 1}
-                style={{ width: "100%", height: "100%" }}
+                sizes={it.size === "large" ? "(min-width:1024px) 60vw, 100vw" : "(max-width:640px) 100vw, 50vw"}
               />
             </div>
           ))}

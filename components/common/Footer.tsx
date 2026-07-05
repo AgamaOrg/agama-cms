@@ -3,7 +3,7 @@ import Link from "next/link";
 const pages = [
 	{ label: "Home", href: "/" },
 	{ label: "About", href: "/about" },
-	{ label: "Projects" },
+	{ label: "Projects", href: "/projects" },
 	{ label: "Blogs", href: "/blogs" },
 	{ label: "Contacts" },
 ];
