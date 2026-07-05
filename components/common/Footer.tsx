@@ -1,8 +1,10 @@
+import Link from "next/link";
+
 const pages = [
-	{ label: "Home" },
-	{ label: "About" },
+	{ label: "Home", href: "/" },
+	{ label: "About", href: "/about" },
 	{ label: "Projects" },
-	{ label: "Blogs" },
+	{ label: "Blogs", href: "/blogs" },
 	{ label: "Contacts" },
 ];
 
@@ -29,7 +31,11 @@ export default function Footer() {
 					<ul className="footer-list">
 						{pages.map((item) => (
 							<li key={item.label}>
-								<span className="footer-placeholder">{item.label}</span>
+								{"href" in item ? (
+									<Link href={item.href!}>{item.label}</Link>
+								) : (
+									<span className="footer-placeholder">{item.label}</span>
+								)}
 							</li>
 						))}
 					</ul>
