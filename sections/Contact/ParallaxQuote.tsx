@@ -25,17 +25,14 @@ export default function ParallaxQuote() {
 
   return (
     <section ref={ref} className="parallax-quote-shell" aria-label="Quote section">
-      {/* Parallax background layer */}
       <motion.div
         className="parallax-quote-bg"
         style={{ y: bgY }}
         aria-hidden="true"
       />
 
-      {/* Overlay for darkening */}
       <div className="parallax-quote-overlay" aria-hidden="true" />
 
-      {/* Content */}
       <motion.div
         className="parallax-quote-content"
         variants={fadeUp}

@@ -34,7 +34,6 @@ const floatVariants = (delay: number, yRange: number, xRange: number): Variants 
 export default function ContactHero() {
   return (
     <section className="contact-hero-shell">
-      {/* Floating antigravity dots */}
       <motion.span
         className="contact-dot contact-dot-lime"
         aria-hidden="true"

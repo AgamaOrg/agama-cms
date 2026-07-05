@@ -23,7 +23,6 @@ export default function ContactFooter() {
   return (
     <footer className="contact-footer-shell">
       <div className="contact-footer-inner">
-        {/* Top row */}
         <motion.div
           className="contact-footer-top"
           variants={fadeUp}
@@ -55,10 +54,8 @@ export default function ContactFooter() {
           </nav>
         </motion.div>
 
-        {/* Divider */}
         <div className="contact-footer-divider" aria-hidden="true" />
 
-        {/* Bottom row */}
         <motion.div
           className="contact-footer-bottom"
           variants={fadeUp}

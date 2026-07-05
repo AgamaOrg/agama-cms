@@ -19,21 +19,16 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="contact-page-shell">
-      {/* Navbar wrapper matching all other pages exactly */}
       <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-[30px] lg:pt-6">
         <Navbar />
       </div>
 
-      {/* Hero */}
       <ContactHero />
 
-      {/* 2-column grid: form + info */}
       <ContactGrid />
 
-      {/* Parallax quote band */}
       <ParallaxQuote />
 
-      {/* Contact-specific footer */}
       <ContactFooter />
     </main>
   );

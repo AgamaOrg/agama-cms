@@ -4,8 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 
-// ─── Animation helpers ────────────────────────────────────────────────────────
-
 const containerVariants: Variants = {
   hidden: {},
   visible: {
@@ -34,8 +32,6 @@ function makeShadowFloat(delay: number): Variants {
   };
 }
 
-// ─── Project type options ─────────────────────────────────────────────────────
-
 const projectTypes = [
   "Brand Identity",
   "Web Design",
@@ -45,8 +41,6 @@ const projectTypes = [
   "Consulting",
   "Other",
 ];
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ContactGrid() {
   const [focusedField, setFocusedField] = useState<string | null>(null);
@@ -67,6 +61,7 @@ export default function ContactGrid() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitted(true);
+    setFormData({ name: "", email: "", projectType: "", message: "" });
     setTimeout(() => setSubmitted(false), 3500);
   }
 
@@ -79,9 +74,7 @@ export default function ContactGrid() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.12 }}
       >
-        {/* ── LEFT COLUMN: Form ── */}
         <motion.div className="cgrid-left" variants={fadeUp}>
-          {/* Lime-green offset shadow — animated */}
           <motion.div
             className="cgrid-form-shadow"
             aria-hidden="true"
@@ -89,7 +82,6 @@ export default function ContactGrid() {
             animate="animate"
           />
 
-          {/* White form card */}
           <div className="cgrid-form-card">
             {submitted ? (
               <div className="cgrid-success">
@@ -100,7 +92,6 @@ export default function ContactGrid() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                {/* Name */}
                 <div className={`cgrid-field ${focusedField === "name" ? "is-focused" : ""}`}>
                   <label htmlFor="contact-name" className="cgrid-label">
                     Name
@@ -119,7 +110,6 @@ export default function ContactGrid() {
                   />
                 </div>
 
-                {/* Email */}
                 <div className={`cgrid-field ${focusedField === "email" ? "is-focused" : ""}`}>
                   <label htmlFor="contact-email" className="cgrid-label">
                     Email
@@ -138,7 +128,6 @@ export default function ContactGrid() {
                   />
                 </div>
 
-                {/* Project Type */}
                 <div
                   className={`cgrid-field cgrid-field--select ${
                     focusedField === "projectType" ? "is-focused" : ""
@@ -164,7 +153,6 @@ export default function ContactGrid() {
                         </option>
                       ))}
                     </select>
-                    {/* Custom chevron */}
                     <span className="cgrid-select-chevron" aria-hidden="true">
                       <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
                         <path
@@ -179,7 +167,6 @@ export default function ContactGrid() {
                   </div>
                 </div>
 
-                {/* Message */}
                 <div className={`cgrid-field ${focusedField === "message" ? "is-focused" : ""}`}>
                   <label htmlFor="contact-message" className="cgrid-label">
                     Message
@@ -198,7 +185,6 @@ export default function ContactGrid() {
                   />
                 </div>
 
-                {/* Submit */}
                 <motion.button
                   type="submit"
                   className="cgrid-submit"
@@ -213,11 +199,8 @@ export default function ContactGrid() {
           </div>
         </motion.div>
 
-        {/* ── RIGHT COLUMN: Info + Image ── */}
         <motion.div className="cgrid-right" variants={fadeUp}>
-          {/* Info blocks */}
           <div className="cgrid-info-blocks">
-            {/* 01. Office */}
             <div className="cgrid-info-block">
               <span className="cgrid-info-num cgrid-info-num--orange">01.</span>
               <div className="cgrid-info-body">
@@ -232,7 +215,6 @@ export default function ContactGrid() {
               </div>
             </div>
 
-            {/* 02. Direct */}
             <div className="cgrid-info-block">
               <span className="cgrid-info-num cgrid-info-num--blue">02.</span>
               <div className="cgrid-info-body">
@@ -253,7 +235,6 @@ export default function ContactGrid() {
             </div>
           </div>
 
-          {/* Follow Us */}
           <div className="cgrid-follow">
             <p className="cgrid-follow-label">Follow Us</p>
             <nav className="cgrid-follow-links" aria-label="Social media links">
@@ -284,9 +265,7 @@ export default function ContactGrid() {
             </nav>
           </div>
 
-          {/* Grayscale office image with peach offset shadow */}
           <div className="cgrid-photo-wrap">
-            {/* Peach solid shadow — animated */}
             <motion.div
               className="cgrid-photo-shadow"
               aria-hidden="true"
