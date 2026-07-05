@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { Koh_Santepheap, KoHo } from "next/font/google";
 
-const menuItems = ["Home", "About", "Projects", "Blogs", "Contact"];
+const menuItems = [
+	{ label: "Home", href: "/" },
+	{ label: "About", href: "/about" },
+	{ label: "Projects", href: "#" },
+	{ label: "Blogs", href: "#" },
+	{ label: "Contact", href: "#" },
+];
 
 const koho = KoHo({
 	weight: ["700"],
@@ -39,8 +46,8 @@ export default function Navbar() {
 			<nav className={`hero-nav-menu ${kohSantepheap.className}`}>
 				<ul>
 					{menuItems.map((item) => (
-						<li key={item}>
-							<a href="#">{item}</a>
+						<li key={item.label}>
+							<Link href={item.href}>{item.label}</Link>
 						</li>
 					))}
 				</ul>
@@ -57,10 +64,10 @@ export default function Navbar() {
 			>
 				<ul>
 					{menuItems.map((item) => (
-						<li key={`mobile-${item}`}>
-							<a href="#" onClick={() => setIsMenuOpen(false)}>
-								{item}
-							</a>
+						<li key={`mobile-${item.label}`}>
+							<Link href={item.href} onClick={() => setIsMenuOpen(false)}>
+								{item.label}
+							</Link>
 						</li>
 					))}
 					<li>
