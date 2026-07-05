@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="contact-page-shell">
-      {/* Navbar sits inside the cream hero background */}
-      <div className="contact-nav-wrap">
+      {/* Navbar wrapper matching all other pages exactly */}
+      <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-[30px] lg:pt-6">
         <Navbar />
       </div>
 

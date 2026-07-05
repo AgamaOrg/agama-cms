@@ -219,7 +219,7 @@ export default function ContactGrid() {
           <div className="cgrid-info-blocks">
             {/* 01. Office */}
             <div className="cgrid-info-block">
-              <span className="cgrid-info-num">01.</span>
+              <span className="cgrid-info-num cgrid-info-num--orange">01.</span>
               <div className="cgrid-info-body">
                 <p className="cgrid-info-heading">Office</p>
                 <address className="cgrid-info-text">
@@ -234,7 +234,7 @@ export default function ContactGrid() {
 
             {/* 02. Direct */}
             <div className="cgrid-info-block">
-              <span className="cgrid-info-num">02.</span>
+              <span className="cgrid-info-num cgrid-info-num--blue">02.</span>
               <div className="cgrid-info-body">
                 <p className="cgrid-info-heading">Direct</p>
                 <p className="cgrid-info-text">
