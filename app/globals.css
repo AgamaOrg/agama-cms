@@ -796,11 +796,23 @@ html::-webkit-scrollbar {
 }
 
 .featured-item {
+  position: relative;
   border-radius: 28px;
   overflow: hidden;
   background: #f3f3f3;
   box-shadow: 0 10px 26px rgba(17, 22, 29, 0.08);
+  /* Ensure children fill the grid cell */
+  display: flex;
+  flex-direction: column;
 }
+
+/* ProjectCard inside a featured-item must fill the cell */
+.featured-item .projects-item {
+  flex: 1;
+  min-height: 100%;
+  border-radius: 0;
+}
+
 
 .featured-image {
   display: block;
