@@ -204,6 +204,10 @@ html::-webkit-scrollbar {
   gap: 10px;
 }
 
+.testimony-card-wrap {
+  justify-self: end;
+}
+
 .testimony-control {
   width: 30px;
   height: 30px;
@@ -304,6 +308,115 @@ html::-webkit-scrollbar {
   color: #5f646b;
 }
 
+/* --- Offer / Services editorial layout --- */
+.offer-service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.offer-service-grid--flip {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.offer-service-grid--flip .offer-service-copy {
+  order: 2;
+}
+
+.offer-service-grid--flip .offer-service-media {
+  order: 1;
+}
+
+.offer-service-copy {
+  max-width: 28rem;
+}
+
+.offer-service-number {
+  margin: 0 0 18px;
+  color: #eadfce;
+  font-size: clamp(3rem, 4.4vw, 4.4rem);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.08em;
+}
+
+.offer-service-title {
+  margin: 0;
+  color: #202124;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.offer-service-description {
+  margin: 14px 0 0;
+  max-width: 28ch;
+  color: #555555;
+  font-family: var(--font-public-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.offer-service-link {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5a341;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.offer-service-link:hover {
+  color: #b87a2c;
+}
+
+.offer-service-media {
+  width: min(100%, 34rem);
+  justify-self: center;
+}
+
+@media (max-width: 1024px) {
+  .offer-service-grid,
+  .offer-service-grid--flip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .offer-service-grid--flip .offer-service-copy,
+  .offer-service-grid--flip .offer-service-media {
+    order: initial;
+  }
+
+  .offer-service-media {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .offer-service-copy {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .offer-service-copy {
+    max-width: none;
+  }
+
+  .offer-service-number {
+    margin-bottom: 12px;
+  }
+
+  .offer-service-description {
+    max-width: none;
+  }
+}
+
 .hero-shell {
   position: relative;
   min-height: 100vh;
@@ -381,6 +494,8 @@ html::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   padding-bottom: 8px;
+  font-size: 14px;
+  color: #555555;
 }
 
 .hero-nav-link--active {
@@ -1569,6 +1684,7 @@ html::-webkit-scrollbar {
 
 /* Paragraph — second */
 .hero-anim--p {
+  font-family: var(--font-public-sans), sans-serif;
   animation: hero-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 

@@ -25,6 +25,7 @@ export default function HeroCopy() {
 					alt="Megaphone"
 					width={16}
 					height={16}
+					color="#202124"
 				/>
 				Start a project
 			</a>

@@ -3,7 +3,7 @@ import AboutHero from "@/sections/About/Hero";
 import AboutValues from "@/sections/About/Values";
 import CuratedMinds from "@/sections/About/CuratedMinds";
 import AboutCta from "@/sections/About/Cta";
-import AboutFooter from "@/sections/About/Footer";
+import Footer from "@/components/common/Footer";
 import OriginStory from "@/sections/About/OriginStory";
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
 			<AboutValues />
 			<CuratedMinds />
 			<AboutCta />
-			<AboutFooter />
+			<Footer />
 		</main>
 	);
 }

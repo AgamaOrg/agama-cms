@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
 import ContactHero from "@/sections/Contact/ContactHero";
 import ContactGrid from "@/sections/Contact/ContactGrid";
 import ParallaxQuote from "@/sections/Contact/ParallaxQuote";
-import ContactFooter from "@/sections/Contact/ContactFooter";
 
 export const metadata: Metadata = {
   title: "Contact — AGAMA Studio",
@@ -29,7 +29,7 @@ export default function ContactPage() {
 
       <ParallaxQuote />
 
-      <ContactFooter />
+      <Footer />
     </main>
   );
 }
