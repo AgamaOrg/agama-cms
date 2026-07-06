@@ -2,30 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Koh_Santepheap, KoHo } from "next/font/google";
-
-const menuItems = [
-	{ label: "Home", href: "/" },
-	{ label: "About", href: "/about" },
-	{ label: "Projects", href: "/projects" },
-
-	{ label: "Blogs", href: "/blogs" },
-	{ label: "Contact", href: "/contact" },
-];
+import { KoHo, Public_Sans } from "next/font/google";
+import { navItems } from "../../lib/constants/navigation";
 
 const koho = KoHo({
 	weight: ["700"],
 	subsets: ["latin"],
 });
 
-const kohSantepheap = Koh_Santepheap({
-	weight: ["400", "700"],
+const publicSans = Public_Sans({
+	weight: ["400", "500", "600", "700"],
 	subsets: ["latin"],
 });
 
 export default function Navbar() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const pathname = usePathname();
+
+	const isActiveRoute = (href: string) => {
+		if (href === "/") {
+			return pathname === "/";
+		}
+
+		return pathname === href || pathname.startsWith(`${href}/`);
+	};
 
 	return (
 		<header className="hero-nav" aria-label="Primary navigation">
@@ -44,35 +46,46 @@ export default function Navbar() {
 				<span />
 			</button>
 
-			<nav className={`hero-nav-menu ${kohSantepheap.className}`}>
+			<nav className={`hero-nav-menu ${publicSans.className}`}>
 				<ul>
-					{menuItems.map((item) => (
+					{navItems.map((item) => (
 						<li key={item.label}>
-							<Link href={item.href}>{item.label}</Link>
+							<Link
+								href={item.href}
+								className={`hero-nav-link${isActiveRoute(item.href) ? " hero-nav-link--active" : ""}`}
+								aria-current={isActiveRoute(item.href) ? "page" : undefined}
+							>
+								{item.label}
+							</Link>
 						</li>
 					))}
 				</ul>
 			</nav>
 
-			<a className="hero-call-button hero-call-desktop" href="#">
+			<a className="hero-call-button hero-call-desktop" href="/contact">
 				<Image src="/icons/call_icon.png" alt="Call" width={16} height={16} />
 				Contact us
 			</a>
 
 			<nav
 				id="hero-mobile-menu"
-				className={`hero-mobile-menu ${isMenuOpen ? "is-open" : ""} ${kohSantepheap.className}`}
+				className={`hero-mobile-menu ${isMenuOpen ? "is-open" : ""} ${publicSans.className}`}
 			>
 				<ul>
-					{menuItems.map((item) => (
+					{navItems.map((item) => (
 						<li key={`mobile-${item.label}`}>
-							<Link href={item.href} onClick={() => setIsMenuOpen(false)}>
+							<Link
+								href={item.href}
+								onClick={() => setIsMenuOpen(false)}
+								className={`hero-nav-link${isActiveRoute(item.href) ? " hero-nav-link--active" : ""}`}
+								aria-current={isActiveRoute(item.href) ? "page" : undefined}
+							>
 								{item.label}
 							</Link>
 						</li>
 					))}
 					<li>
-						<a className="hero-call-button hero-call-mobile" href="#" onClick={() => setIsMenuOpen(false)}>
+						<a className="hero-call-button hero-call-mobile" href="/contact" onClick={() => setIsMenuOpen(false)}>
 							<Image src="/icons/call_icon.png" alt="Call" width={16} height={16} />
 							Contact us
 						</a>

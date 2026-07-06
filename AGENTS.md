@@ -34,7 +34,7 @@ No typecheck script exists. No test framework configured.
 app/layout.tsx      — Root layout (Geist fonts, `@/*` path alias)
 app/page.tsx        — Landing page: Hero → Testimony → ContactGreet → Footer
 app/globals.css      — Tailwind v4 + custom CSS classes (BEM-like, brand colors as CSS vars)
-components/section/  — Page sections (Hero, Navbar, Testimony, Contact_greet, Footer)
+section/  — Page sections (Hero, Navbar, Testimony, Contact_greet, Footer)
 components/ui/       — Button.tsx (empty placeholder)
 ```
 

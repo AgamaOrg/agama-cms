@@ -312,13 +312,14 @@ html::-webkit-scrollbar {
 
 .hero-map {
   position: absolute;
-  left: -118px;
-  top: 16px;
+  left: -100px;
+  top: -150px;
   width: 670px;
-  height: auto;
-  opacity: 0.17;
+  height: 920px;
   pointer-events: none;
-  filter: grayscale(1);
+  background: #f2efea;
+  -webkit-mask: url("/philippines.png") center / contain no-repeat;
+  mask: url("/philippines.png") center / contain no-repeat;
 }
 
 .hero-nav {
@@ -371,6 +372,31 @@ html::-webkit-scrollbar {
 .hero-nav-menu a {
   text-decoration: none;
   color: #2b2f33;
+}
+
+.hero-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.hero-nav-link--active {
+  color: #111417;
+  font-weight: 700;
+}
+
+.hero-nav-link--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent-orange);
+  transform: translateX(-50%);
 }
 
 .hero-nav-menu a:hover {
@@ -496,8 +522,8 @@ html::-webkit-scrollbar {
 }
 
 .dot-orange-2 {
-  left: -472px;
-  top: 184px;
+  left: 84px;
+  top: 68px;
   width: 30px;
   height: 30px;
   background: var(--accent-orange);
@@ -532,8 +558,8 @@ html::-webkit-scrollbar {
   }
 
   .dot-orange-2 {
-    left: -38px;
-    top: 208px;
+    left: 60px;
+    top: 152px;
   }
 }
 
@@ -608,6 +634,18 @@ html::-webkit-scrollbar {
     font-size: 14px;
     padding: 10px 12px;
     border-radius: 12px;
+  }
+
+  .hero-mobile-menu .hero-nav-link {
+    padding-bottom: 10px;
+  }
+
+  .hero-mobile-menu .hero-nav-link--active {
+    background: rgba(245, 163, 65, 0.12);
+  }
+
+  .hero-mobile-menu .hero-nav-link--active::after {
+    bottom: 4px;
   }
 
   .hero-mobile-menu a:hover {
