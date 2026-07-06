@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 const projectStats = [
   { value: "08", label: "builds" },
   { value: "03", label: "systems" },
