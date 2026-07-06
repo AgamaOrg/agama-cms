@@ -942,11 +942,31 @@ html::-webkit-scrollbar {
   color: #24262a;
 }
 
-.featured-grid {
+.featured-marquee {
+  overflow: hidden;
+}
+
+.featured-marquee-track {
+  display: flex;
+  width: 200%;
+  gap: 24px;
+  animation: featured-marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.featured-marquee:hover .featured-marquee-track,
+.featured-marquee:focus-within .featured-marquee-track {
+  animation-play-state: paused;
+}
+
+.featured-grid--marquee {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
   grid-auto-rows: 220px;
   gap: 18px;
+  flex: 0 0 50%;
+  width: 50%;
+  align-content: start;
 }
 
 .featured-item {
@@ -963,6 +983,7 @@ html::-webkit-scrollbar {
 /* ProjectCard inside a featured-item must fill the cell */
 .featured-item .projects-item {
   flex: 1;
+  height: 100%;
   min-height: 100%;
   border-radius: 0;
 }
@@ -979,12 +1000,31 @@ html::-webkit-scrollbar {
   grid-row: span 2;
 }
 
+.featured-grid--marquee .featured-item--large {
+  min-height: 458px;
+}
+
+.featured-grid--marquee .featured-item--small,
+.featured-grid--marquee .featured-item--medium {
+  min-height: 220px;
+}
+
 .featured-item--full {
   grid-column: 1 / -1;
 }
 
 .featured-cta {
   margin-top: 6px;
+}
+
+@keyframes featured-marquee-scroll {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* Button */
@@ -1001,9 +1041,23 @@ html::-webkit-scrollbar {
 }
 
 @media (max-width: 860px) {
-  .featured-grid {
+  .featured-marquee-track {
+    gap: 14px;
+    animation-duration: 18s;
+  }
+
+  .featured-grid--marquee {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
+    flex-basis: 50%;
+    width: 50%;
+  }
+
+  .featured-grid--marquee .featured-item--large,
+  .featured-grid--marquee .featured-item--small,
+  .featured-grid--marquee .featured-item--medium {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 
   .contact-greet-shell {

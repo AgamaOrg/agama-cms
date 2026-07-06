@@ -12,6 +12,7 @@ type ProjectCardProps = {
   priority?: boolean;
   sizes?: string;
   href?: string;
+  interactive?: boolean;
 };
 
 export default function ProjectCard({
@@ -23,6 +24,7 @@ export default function ProjectCard({
   priority = false,
   sizes,
   href,
+  interactive = true,
 }: ProjectCardProps) {
   const wrapperClass = `${className} projects-item`.trim();
   const wrapperStyle = {
@@ -88,8 +90,8 @@ export default function ProjectCard({
 
   return (
     <div
-      tabIndex={0}
-      role="button"
+      tabIndex={interactive ? 0 : undefined}
+      role={interactive ? "button" : undefined}
       aria-label={title}
       className={wrapperClass}
       style={wrapperStyle}
