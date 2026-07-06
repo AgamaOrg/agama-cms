@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f6f5;
+  --background: #fcf9f8;
   --foreground: #202124;
   --accent-orange: #f5a341;
   --accent-blue: #39a6f7;
@@ -2702,4 +2702,4 @@ html::-webkit-scrollbar {
   .parallax-quote-bg {
     transform: none !important;
   }
-}
+}
