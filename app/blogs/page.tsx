@@ -1,4 +1,4 @@
-import Navbar from "@/components/common/Navbar";
+import Navbar from "@/components/ui/Navbar";
 import BlogHero from "@/sections/Blogs/Hero";
 import PostList from "@/sections/Blogs/PostList";
 import Footer from "@/components/common/Footer";

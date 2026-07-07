@@ -8,7 +8,7 @@ export interface Testimonial {
 
 export const testimonials: Testimonial[] = [
 	{
-		quote: "Lopit",
+		quote: "LopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopit LopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopitLopit",
 		author: "Maria Santos",
 		role: "Bride",
 		initials: "MS",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/common/Navbar";
+import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/common/Footer";
 import ContactHero from "@/sections/Contact/ContactHero";
 import ContactGrid from "@/sections/Contact/ContactGrid";

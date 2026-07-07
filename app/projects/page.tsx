@@ -1,4 +1,4 @@
-import Navbar from "@/components/common/Navbar";
+import Navbar from "@/components/ui/Navbar";
 import ProjectsHero from "@/sections/Projects/Hero";
 
 import ProjectList from "@/sections/Projects/Grid";

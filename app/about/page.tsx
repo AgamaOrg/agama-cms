@@ -1,4 +1,4 @@
-import Navbar from "@/components/common/Navbar";
+import Navbar from "@/components/ui/Navbar";
 import AboutHero from "@/sections/About/Hero";
 import AboutValues from "@/sections/About/Values";
 import CuratedMinds from "@/sections/About/CuratedMinds";

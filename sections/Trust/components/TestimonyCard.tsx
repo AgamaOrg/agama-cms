@@ -14,6 +14,12 @@ export default function TestimonyCard({ testimonial, index, direction }: Testimo
 		exit: (dir: number) => ({ x: dir * -100, opacity: 0 }),
 	};
 
+	const textLength = testimonial.quote.length;
+	let dynamicFontSize = "clamp(28px, 3.5vw, 56px)";
+	if (textLength > 200) dynamicFontSize = "clamp(14px, 1.5vw, 20px)";
+	else if (textLength > 120) dynamicFontSize = "clamp(18px, 2vw, 28px)";
+	else if (textLength > 60) dynamicFontSize = "clamp(22px, 2.5vw, 36px)";
+
 	return (
 		<AnimatePresence mode="popLayout" custom={direction}>
 			<motion.div
@@ -32,7 +38,9 @@ export default function TestimonyCard({ testimonial, index, direction }: Testimo
 
 				<div className="testimony-card-accent" aria-hidden="true" />
 
-				<p className="testimony-quote">&ldquo;{testimonial.quote}&rdquo;</p>
+				<p className="testimony-quote" style={{ fontSize: dynamicFontSize }}>
+					&ldquo;{testimonial.quote}&rdquo;
+				</p>
 
 				<div className="testimony-author">
 					<div
