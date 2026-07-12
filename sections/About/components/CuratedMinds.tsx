@@ -83,7 +83,7 @@ export default function CuratedMinds() {
 			<div className="mx-auto max-w-[1180px]">
 				<div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
 					<div className="max-w-[28rem] sr-child sr-child--1">
-						<p className="text-[0.7rem] font-semibold uppercase tracking-[0.38em] text-[#f5a341]">
+						<p className="text-[11px] font-bold uppercase tracking-[0.38em] text-[#ff9d33]">
 							{collectiveLabel}
 						</p>
 						<h2

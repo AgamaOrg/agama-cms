@@ -272,7 +272,7 @@ html::-webkit-scrollbar {
   margin: 0 0 10px;
   color: #ff9d33;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.38em;
 }
 
@@ -1127,9 +1127,9 @@ html::-webkit-scrollbar {
 
 .featured-eyebrow {
   margin: 0;
-  color: var(--accent-orange);
+  color: #ff9d33;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.36em;
 }
 
@@ -1286,8 +1286,8 @@ html::-webkit-scrollbar {
   align-items: center;
   gap: 10px;
   margin: 0 0 10px;
-  color: var(--accent-orange);
-  font-size: 10px;
+  color: #ff9d33;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.38em;
   text-transform: uppercase;
@@ -2042,9 +2042,9 @@ html::-webkit-scrollbar {
 
 .blog-hero-eyebrow {
   margin: 0 0 16px;
-  color: var(--accent-orange);
+  color: #ff9d33;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.36em;
 }
 
@@ -2487,10 +2487,10 @@ html::-webkit-scrollbar {
   align-items: center;
   gap: 10px;
   margin: 0 0 16px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.38em;
-  color: #f5a341;
+  color: #ff9d33;
   text-transform: uppercase;
 }
 
@@ -2498,8 +2498,8 @@ html::-webkit-scrollbar {
   display: inline-block;
   width: 20px;
   height: 1px;
-  background: #f5a341;
-  opacity: 0.6;
+  background: #ff9d33;
+  opacity: 0.5;
   flex-shrink: 0;
 }
 

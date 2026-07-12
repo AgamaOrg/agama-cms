@@ -66,11 +66,11 @@ export default function ContactHero() {
         animate="visible"
       >
         <motion.p
-          className="contact-hero-eyebrow inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.38em] text-[#f5a341]"
+          className="contact-hero-eyebrow inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.38em] text-[#ff9d33]"
           variants={fadeUp}
         >
           <span
-            className="contact-hero-eyebrow-line inline-block h-px w-5 shrink-0 bg-[#f5a341] opacity-60"
+            className="contact-hero-eyebrow-line inline-block h-px w-5 shrink-0 bg-[#ff9d33] opacity-60"
             aria-hidden="true"
           />
           Get in touch

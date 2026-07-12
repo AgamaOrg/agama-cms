@@ -16,7 +16,7 @@ export default function Services() {
     >
       <div className="mx-auto w-full max-w-[1180px]">
         <header className="max-w-[30rem] text-left sr-child sr-child--1 whitespace-pre-line">
-          <p className="text-[0.68rem] font-extrabold tracking-[0.5em] text-[#f5a341]">
+          <p className="text-[11px] font-bold tracking-[0.5em] text-[#ff9d33]">
             {eyebrow}
           </p>
           <h2 className="mt-3 text-[clamp(34px,4.5vw,54px)] font-extrabold leading-[0.95] tracking-[-0.04em] text-[#202124]">

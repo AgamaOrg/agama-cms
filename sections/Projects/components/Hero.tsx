@@ -28,9 +28,9 @@ export default function ProjectsHero() {
       <div className="relative mx-auto max-w-[1180px]">
         {/* ── Top eyebrow ── */}
         <div className="sr-child sr-child--1">
-          <p className="inline-flex shrink-0 items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.38em] text-[color:var(--accent-orange)]">
+          <p className="inline-flex shrink-0 items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.38em] text-[#ff9d33]">
             <span
-              className="h-px w-5 bg-[color:var(--accent-orange)]/50"
+              className="h-px w-5 bg-[#ff9d33]/50"
               aria-hidden="true"
             />
             Selected work

@@ -34,7 +34,7 @@ export default function OriginStory() {
 				</div>
 
 				<div className="max-w-[36rem] lg:justify-self-end sr-child sr-child--2">
-					<p className="text-[0.7rem] font-semibold uppercase tracking-[0.38em] text-[color:var(--accent-orange)]">
+					<p className="text-[11px] font-bold uppercase tracking-[0.38em] text-[#ff9d33]">
 						{originLabel}
 					</p>
 					<h2
