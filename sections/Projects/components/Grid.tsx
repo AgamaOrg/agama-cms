@@ -104,9 +104,8 @@ export default function ProjectsGrid() {
                 key={f.value}
                 type="button"
                 onClick={() => handleFilter(f.value)}
-                className={`projects-filter-chip${
-                  activeFilter === f.value ? " projects-filter-chip--active" : ""
-                }`}
+                className={`projects-filter-chip${activeFilter === f.value ? " projects-filter-chip--active" : ""
+                  }`}
                 aria-pressed={activeFilter === f.value}
               >
                 {f.label}

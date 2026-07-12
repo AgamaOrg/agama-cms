@@ -1,29 +1,32 @@
 import Link from "next/link";
 
 const pages = [
-	{ label: "Home", href: "/" },
+	{ label: "Work", href: "/work" },
+	{ label: "Services", href: "/services" },
 	{ label: "About", href: "/about" },
-	{ label: "Projects", href: "/projects" },
-	{ label: "Blogs", href: "/blogs" },
-	{ label: "Contacts" },
+	{ label: "Journal", href: "/journal" },
 ];
 
 const connect = [
-	{ label: "anoemail@gmail.com", href: "mailto:anoemail@gmail.com" },
-	{ label: "LinkedIn", href: "https://www.linkedin.com" },
-	{ label: "Facebook", href: "https://www.facebook.com" },
+	{ label: "hello@alania.studio", href: "mailto:hello@alania.studio" },
 	{ label: "Instagram", href: "https://www.instagram.com" },
+	{ label: "Behance", href: "https://www.behance.net" },
 ];
 
-const office = ["adress and open time"];
+const office = [
+	"Manila, PH",
+	"8:00 AM — 5:00 PM"
+];
 
 export default function Footer() {
 	return (
 		<footer className="footer-shell">
 			<div className="footer-inner">
 				<div className="footer-brand-block">
-					<div className="footer-brand">AGAMA</div>
-					<p className="footer-tagline">Desc here or tagline</p>
+					<div className="footer-brand">Agama</div>
+					<p className="footer-tagline">
+						Description here or tagline. Lorem Ipsum blabla skrtttttttttttt 
+					</p>
 				</div>
 
 				<div className="footer-column">
@@ -34,7 +37,7 @@ export default function Footer() {
 								{"href" in item ? (
 									<Link href={item.href!}>{item.label}</Link>
 								) : (
-									<span className="footer-placeholder">{item.label}</span>
+									<span className="footer-placeholder">{item}</span>
 								)}
 							</li>
 						))}
@@ -65,6 +68,14 @@ export default function Footer() {
 			</div>
 
 			<div className="footer-divider" aria-hidden="true" />
+
+			<div className="footer-bottom">
+				<p>© 2024 ALANIA STUDIO. ALL RIGHTS RESERVED.</p>
+				<div className="footer-bottom-links">
+					<Link href="/privacy">PRIVACY POLICY</Link>
+					<Link href="/terms">TERMS</Link>
+				</div>
+			</div>
 		</footer>
 	);
 }

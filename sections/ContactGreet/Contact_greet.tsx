@@ -1,6 +1,7 @@
 "use client";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import ShinyText from "@/components/ui/ShinyText";
 
 export default function ContactGreet() {
 	const [ref, isRevealed] = useScrollReveal<HTMLElement>();
@@ -17,7 +18,13 @@ export default function ContactGreet() {
 						Let&apos;s create something
 					</span>
 					<span className="contact-greet-line contact-greet-line-two sr-child sr-child--2">
-						<span className="contact-greet-highlight">unforgettable</span>{" "}
+						<ShinyText
+							text="unforgettable"
+							color="#ffad49"
+							shineColor="#fff8e7"
+							speed={3}
+							className="contact-greet-highlight"
+						/>{" "}
 						<span>together.</span>
 					</span>
 				</h2>
