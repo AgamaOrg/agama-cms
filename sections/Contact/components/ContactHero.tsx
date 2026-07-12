@@ -80,7 +80,7 @@ export default function ContactHero() {
           <br />
           bold together.
         </motion.h1>
-        <motion.p className="contact-hero-sub" variants={fadeUp}>
+        <motion.p className="contact-hero-sub font-[family-name:var(--font-public-sans)] text-[16px] leading-[1.6] text-[#555555]" variants={fadeUp}>
           We&apos;re a Berlin-based creative studio crafting brands,
           digital products, and experiences that leave a mark.
         </motion.p>

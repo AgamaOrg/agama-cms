@@ -18,6 +18,10 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>(
         if (entry.isIntersecting) {
           setIsRevealed(true);
           observer.disconnect();
+          // Dispatch window resize events so Lenis / scroll containers recalculate layout height as children reveal
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 50);
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 300);
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 750);
         }
       },
       {

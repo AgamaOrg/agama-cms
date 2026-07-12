@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/ui/Navbar";
-import Footer from "@/components/common/Footer";
-import ContactHero from "@/sections/Contact/ContactHero";
-import ContactGrid from "@/sections/Contact/ContactGrid";
-import ParallaxQuote from "@/sections/Contact/ParallaxQuote";
+import Contact from "@/sections/Contact/Contact";
 
 export const metadata: Metadata = {
   title: "Contact — AGAMA Studio",
@@ -17,19 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return (
-    <main className="contact-page-shell">
-      <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-[30px] lg:pt-6">
-        <Navbar />
-      </div>
-
-      <ContactHero />
-
-      <ContactGrid />
-
-      <ParallaxQuote />
-
-      <Footer />
-    </main>
-  );
+  return <Contact />;
 }

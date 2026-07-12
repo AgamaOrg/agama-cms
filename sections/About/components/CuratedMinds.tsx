@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const collectiveLabel = "The Collective";
 const collectiveTitle = "Curated Minds.";
@@ -69,11 +72,17 @@ const teamMembers = [
 ];
 
 export default function CuratedMinds() {
+	const [ref, isRevealed] = useScrollReveal<HTMLElement>();
+
 	return (
-		<section aria-labelledby="curated-minds-title" className="bg-[#111114] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-[30px] lg:py-28">
+		<section
+			ref={ref}
+			aria-labelledby="curated-minds-title"
+			className={`bg-[#111114] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-[30px] lg:py-28 scroll-reveal${isRevealed ? " revealed" : ""}`}
+		>
 			<div className="mx-auto max-w-[1180px]">
 				<div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
-					<div className="max-w-[28rem]">
+					<div className="max-w-[28rem] sr-child sr-child--1">
 						<p className="text-[0.7rem] font-semibold uppercase tracking-[0.38em] text-[#f5a341]">
 							{collectiveLabel}
 						</p>
@@ -85,12 +94,12 @@ export default function CuratedMinds() {
 						</h2>
 					</div>
 
-					<p className="max-w-[30rem] text-[0.98rem] leading-7 text-white/72 md:pt-7">
+					<p className="max-w-[30rem] font-[family-name:var(--font-public-sans)] text-[16px] leading-7 text-white/72 md:pt-7 sr-child sr-child--2">
 						{collectiveDescription}
 					</p>
 				</div>
 
-				<div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:items-start lg:gap-5">
+				<div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:items-start lg:gap-5 sr-child sr-child--3">
 					{teamMembers.map((member) => (
 						<article key={member.name} className={`group ${member.offsetClass ?? ""}`}>
 							<div className="overflow-hidden rounded-[28px] bg-white/6 shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
