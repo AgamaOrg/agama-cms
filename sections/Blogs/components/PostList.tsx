@@ -4,8 +4,13 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import BlogCard from "./BlogCard";
 import { posts } from "./postsData";
 
-export default function PostList() {
+export default function PostList({ activeCategory }: { activeCategory?: string }) {
 	const [sectionRef, isRevealed] = useScrollReveal<HTMLElement>();
+
+	const filteredPosts =
+		activeCategory && activeCategory !== "All"
+			? posts.filter((p) => p.category === activeCategory)
+			: posts;
 
 	return (
 		<section
@@ -20,7 +25,7 @@ export default function PostList() {
 				</div>
 
 				<div className="blog-grid">
-					{posts.map((post, i) => (
+					{filteredPosts.map((post, i) => (
 						<div
 							key={post.title}
 							className={`sr-child sr-child--${Math.min(i + 1, 5)} ${i === 0 ? "blog-grid--featured-wrap" : ""}`}

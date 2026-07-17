@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { BlogPost } from "./postsData";
 
 function CardDots({ color }: { color: string }) {
@@ -66,12 +67,21 @@ export default function BlogCard({ post, index }: { post: BlogPost; index: numbe
 							<span className="blog-card-date">{post.date}</span>
 						</div>
 					</div>
-					<a href="#" className="blog-card-read">
-						Read article
-						<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-							<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-						</svg>
-					</a>
+					{post.slug ? (
+						<Link href={`/blogs/${post.slug}`} className="blog-card-read">
+							Read article
+							<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+							</svg>
+						</Link>
+					) : (
+						<span className="blog-card-read blog-card-read--disabled" style={{ opacity: 0.4, cursor: "default" }}>
+							Read article
+							<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+							</svg>
+						</span>
+					)}
 				</div>
 			</article>
 		);
@@ -97,12 +107,21 @@ export default function BlogCard({ post, index }: { post: BlogPost; index: numbe
 						<span className="blog-card-date">{post.date}</span>
 					</div>
 				</div>
-				<a href="#" className="blog-card-read">
-					Read article
-					<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-						<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-					</svg>
-				</a>
+				{post.slug ? (
+						<Link href={`/blogs/${post.slug}`} className="blog-card-read">
+							Read article
+							<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+							</svg>
+						</Link>
+					) : (
+						<span className="blog-card-read blog-card-read--disabled" style={{ opacity: 0.4, cursor: "default" }}>
+							Read article
+							<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+							</svg>
+						</span>
+					)}
 			</div>
 		</article>
 	);
