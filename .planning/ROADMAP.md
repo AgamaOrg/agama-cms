@@ -16,5 +16,5 @@
 
 ### Wave 2
 
-- [ ] `01-02-PLAN.md` — Dynamic route & article page component (create `app/blogs/[slug]/page.tsx` with Next.js 16 async params, create BlogPostPage section with prose typography, activate typography CSS plugin)
+- [x] `01-02-PLAN.md` — Dynamic route & article page component (create `app/blogs/[slug]/page.tsx` with Next.js 16 async params, create BlogPostPage section with prose typography, activate typography CSS plugin)
 - [ ] `01-03-PLAN.md` — BlogCard links & filter chips (update BlogCard to link to `/blogs/[slug]`, lift filter state to Blogs.tsx, make category chips functional)
