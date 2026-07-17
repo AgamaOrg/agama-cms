@@ -10,40 +10,40 @@ export type ServiceRow = {
 	};
 };
 
-export const eyebrow = "CAPABILITIES";
-export const heading = "Services we provide";
+export const eyebrow = "PROJECTS";
+export const heading = "Systems we've built";
 
 export const services: ServiceRow[] = [
 	{
 		number: "01.",
-		title: "Experience Design",
+		title: "Automation Systems",
 		description:
-			"We offer unique perspectives and creative solutions for modern digital problems. Our approach is grounded in simplicity and intent.",
+			"We build tools that remove repetitive work from real operations — from bulk mailing systems to auto-generated event certificates and DP blast generators. Built for speed, not spectacle.",
 		media: {
 			src: "/placeholder-1.jpg",
-			alt: "Experience Design placeholder",
+			alt: "Automation Systems placeholder",
 		},
 		imagePosition: "right",
 	},
 	{
 		number: "02.",
-		title: "Systems Thinking",
+		title: "Hardware & Event Systems",
 		description:
-			"Designing for the future requires understanding the present. We bridge the gap with sophisticated UI/UX systems that scale.",
+			"From biometric hardware integration to full event infrastructure — we handled registration systems for Arduino Day PH 2026 (thousands of live registrants) and enterprise merch storefronts.",
 		imagePosition: "left",
 		media: {
 			src: "/placeholder-2.jpg",
-			alt: "Systems Thinking placeholder",
+			alt: "Hardware & Event Systems placeholder",
 		},
 	},
 	{
 		number: "03.",
-		title: "Visual Identity",
+		title: "Sustainability Tech",
 		description:
-			"Brand identity is more than just a logo. It’s a feeling, a rhythm, and a story told through every purposeful pixel.",
+			"Verde is our answer to a real industry gap: automatic ESG tracking and reporting for the construction sector, born out of thesis research and built for real-world deployment.",
 		media: {
 			src: "/placeholder-3.jpg",
-			alt: "Visual Identity placeholder",
+			alt: "Sustainability Tech placeholder",
 		},
 		imagePosition: "right",
 	},

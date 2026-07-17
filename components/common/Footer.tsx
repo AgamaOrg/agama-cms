@@ -25,7 +25,7 @@ export default function Footer() {
 				<div className="footer-brand-block">
 					<div className="footer-brand">Agama</div>
 					<p className="footer-tagline">
-						Description here or tagline. Lorem Ipsum blabla skrtttttttttttt 
+						Agama — Blends Into Any Stack. Builds What Matters.
 					</p>
 				</div>
 
