@@ -43,60 +43,30 @@ function FeaturedDots({ color }: { color: string }) {
 	);
 }
 
-export default function BlogCard({ post, index }: { post: BlogPost; index: number }) {
-	const isFeatured = index === 0;
-
-	if (isFeatured) {
-		return (
-			<article className="blog-card blog-card--featured">
-				<div className="blog-card-visual" style={{ background: post.gradient }}>
-					<FeaturedDots color={post.dotColor} />
-				</div>
-				<div className="blog-card-body">
-					<span className="blog-card-label" style={{ background: post.labelColor }}>
-						{post.category}
-					</span>
-					<h3 className="blog-card-title blog-card-title--lg">{post.title}</h3>
-					<p className="blog-card-excerpt">{post.excerpt}</p>
-					<div className="blog-card-meta">
-						<div className="blog-card-avatar" style={{ background: post.labelColor }}>
-							{post.initials}
-						</div>
-						<div className="blog-card-author-date">
-							<span className="blog-card-author">{post.author}</span>
-							<span className="blog-card-date">{post.date}</span>
-						</div>
-					</div>
-					{post.slug ? (
-						<Link href={`/blogs/${post.slug}`} className="blog-card-read">
-							Read article
-							<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-							</svg>
-						</Link>
-					) : (
-						<span className="blog-card-read blog-card-read--disabled" style={{ opacity: 0.4, cursor: "default" }}>
-							Read article
-							<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-							</svg>
-						</span>
-					)}
-				</div>
-			</article>
-		);
-	}
-
+function CardContent({ post, isFeatured }: { post: BlogPost; isFeatured: boolean }) {
 	return (
-		<article className="blog-card">
-			<div className="blog-card-visual" style={{ background: post.gradient }}>
-				<CardDots color={post.dotColor} />
+		<article className={`blog-card${isFeatured ? " blog-card--featured" : ""}`}>
+			<div
+				className="blog-card-visual"
+				style={post.image ? undefined : { background: post.gradient }}
+			>
+				{post.image ? (
+					<img
+						src={post.image}
+						alt={post.title}
+						className="blog-card-img"
+					/>
+				) : isFeatured ? (
+					<FeaturedDots color={post.dotColor} />
+				) : (
+					<CardDots color={post.dotColor} />
+				)}
 			</div>
 			<div className="blog-card-body">
 				<span className="blog-card-label" style={{ background: post.labelColor }}>
 					{post.category}
 				</span>
-				<h3 className="blog-card-title">{post.title}</h3>
+				<h3 className={`blog-card-title${isFeatured ? " blog-card-title--lg" : ""}`}>{post.title}</h3>
 				<p className="blog-card-excerpt">{post.excerpt}</p>
 				<div className="blog-card-meta">
 					<div className="blog-card-avatar" style={{ background: post.labelColor }}>
@@ -107,22 +77,29 @@ export default function BlogCard({ post, index }: { post: BlogPost; index: numbe
 						<span className="blog-card-date">{post.date}</span>
 					</div>
 				</div>
-				{post.slug ? (
-						<Link href={`/blogs/${post.slug}`} className="blog-card-read">
-							Read article
-							<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-							</svg>
-						</Link>
-					) : (
-						<span className="blog-card-read blog-card-read--disabled" style={{ opacity: 0.4, cursor: "default" }}>
-							Read article
-							<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-								<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-							</svg>
-						</span>
-					)}
+				{post.slug && (
+					<span className="blog-card-read">
+						Read article
+						<svg width={isFeatured ? 14 : 12} height={isFeatured ? 14 : 12} viewBox="0 0 14 14" fill="none" aria-hidden="true">
+							<path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+						</svg>
+					</span>
+				)}
 			</div>
 		</article>
+	);
+}
+
+export default function BlogCard({ post, index }: { post: BlogPost; index: number }) {
+	const isFeatured = index === 0;
+
+	if (!post.slug) {
+		return <CardContent post={post} isFeatured={isFeatured} />;
+	}
+
+	return (
+		<Link href={`/blogs/${post.slug}`} className="block no-underline text-inherit">
+			<CardContent post={post} isFeatured={isFeatured} />
+		</Link>
 	);
 }

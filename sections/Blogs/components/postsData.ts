@@ -10,92 +10,169 @@ export interface BlogPost {
 	initials: string;
 	slug: string | null;
 	content: string;
+	image?: string;
+}
+
+function parseDate(dateStr: string): Date {
+	const parts = dateStr.split(", ");
+	const monthDay = parts[0].split(" ");
+	const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+	const month = monthNames.indexOf(monthDay[0]);
+	const day = parseInt(monthDay[1], 10);
+	const year = parseInt(parts[1], 10);
+	return new Date(year, month, day);
 }
 
 export const posts: BlogPost[] = [
 	{
-		title: "The Art of Visual Storytelling Through a Lens",
+		title: "From Capstone to Hackathon to Real-World Impact: The Story Behind VerdePM",
 		excerpt:
-			"Exploring how composition, light, and emotion come together to create narratives that linger long after the shutter clicks.",
-		category: "Photography",
-		author: "Maria Santos",
-		date: "Jun 12, 2026",
-		gradient: "linear-gradient(135deg, #f5a341 0%, #f7c948 50%, #ffd966 100%)",
-		dotColor: "#ffd966",
-		labelColor: "#f5a341",
-		initials: "MS",
-		slug: null,
-		content: "",
-	},
-	{
-		title: "Designing With Intent: Why Every Pixel Matters",
-		excerpt:
-			"A deep dive into our design philosophy — where minimalism meets meaning in every project we craft.",
-		category: "Design",
-		author: "James Reyes",
-		date: "May 28, 2026",
-		gradient: "linear-gradient(135deg, #39a6f7 0%, #5bc0ff 50%, #8ad4ff 100%)",
-		dotColor: "#8ad4ff",
-		labelColor: "#39a6f7",
-		initials: "JR",
-		slug: null,
-		content: "",
-	},
-	{
-		title: "Behind the Scenes of a Brand Launch Campaign",
-		excerpt:
-			"From mood boards to final deliverables — an inside look at how we brought a brand identity to life.",
-		category: "Branding",
-		author: "Cathy Lim",
-		date: "May 10, 2026",
-		gradient: "linear-gradient(135deg, #3bc72a 0%, #6ee85e 50%, #9cf58e 100%)",
-		dotColor: "#9cf58e",
-		labelColor: "#3bc72a",
-		initials: "CL",
-		slug: null,
-		content: "",
-	},
-	{
-		title: "Finding Light in Unexpected Places",
-		excerpt:
-			"Sometimes the best shots come from the most ordinary moments. Here is how we stay inspired every day.",
-		category: "Photography",
-		author: "Nick Cruz",
-		date: "Apr 22, 2026",
-		gradient: "linear-gradient(135deg, #f5a341 0%, #e07a5f 50%, #c06c84 100%)",
-		dotColor: "#c06c84",
-		labelColor: "#f5a341",
-		initials: "NC",
-		slug: null,
-		content: "",
-	},
-	{
-		title: "The Tools That Power Our Creative Workflow",
-		excerpt:
-			"A candid roundup of the cameras, software, and gear we rely on to deliver consistent quality.",
-		category: "Process",
-		author: "Gladwin Tan",
-		date: "Apr 5, 2026",
-		gradient: "linear-gradient(135deg, #7c5cbf 0%, #a78bfa 50%, #c4b5fd 100%)",
-		dotColor: "#c4b5fd",
-		labelColor: "#7c5cbf",
-		initials: "GT",
-		slug: null,
-		content: "",
-	},
-	{
-		title: "Why Authenticity Always Wins in Visual Content",
-		excerpt:
-			"In a world of filters and polish, raw honesty cuts through the noise. Here is why we lean into the real.",
-		category: "Insights",
-		author: "Hani Reyes",
-		date: "Mar 18, 2026",
-		gradient: "linear-gradient(135deg, #e05a7a 0%, #f472b6 50%, #f9a8d4 100%)",
-		dotColor: "#f9a8d4",
-		labelColor: "#e05a7a",
-		initials: "HR",
-		slug: null,
-		content: "",
+			"What started as a college capstone project evolved into a hackathon-winning sustainability platform — and eventually became a tool that construction sites are using today to monitor their environmental footprint.",
+		category: "Sustainability",
+		author: "Jhered Miguel Republica",
+		date: "Jul 18, 2026",
+		gradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+		dotColor: "#34d399",
+		labelColor: "#059669",
+		initials: "JMR",
+		slug: "from-capstone-to-hackathon-to-real-world-impact",
+		image: "/featured/verde.png",
+		content: `When you walk past a construction site, it's easy to see only what's above ground.
+
+The steel beams rising.
+
+The concrete being poured.
+
+The scaffolding wrapped around a growing structure.
+
+What's harder to see is everything happening beneath the surface—not just underground, but in the data streams, sensor readings, and environmental metrics that most people never think about.
+
+But for **Honeylet Igot**, that invisible layer of information was exactly where she wanted to focus.
+
+## The Seed of an Idea
+
+Every great project starts with a question.
+
+For Honeylet, the question was simple:
+
+*How can we help the construction industry become more sustainable?*
+
+It wasn't a question she arrived at randomly. After spending time researching the environmental impact of the construction sector, she realized something important.
+
+Buildings account for nearly 40% of global carbon emissions.
+
+Construction sites consume massive amounts of water and electricity.
+
+Waste management remains a persistent challenge across the industry.
+
+Yet most construction companies lack the tools to measure—let alone manage—their environmental footprint.
+
+That realization planted the seed for what would eventually become **VerdePM**.
+
+## The Capstone Phase
+
+Like many ambitious projects, VerdePM began inside a classroom.
+
+It started as a capstone project during Honeylet's college years. The assignment was straightforward: identify a real-world problem and build something that could help solve it.
+
+Honeylet chose sustainability in construction.
+
+At first, the project was modest in scope. The early version of VerdePM focused on tracking basic environmental metrics. It was functional, but limited.
+
+What made it special, however, was the vision behind it.
+
+While most capstone projects aim to satisfy academic requirements, Honeylet built VerdePM with a different goal in mind.
+
+She wanted it to be used.
+
+Not just graded. Not just presented. Actually used by real construction companies to make real decisions about their environmental impact.
+
+That mindset shaped every decision she made.
+
+The interface had to be simple enough for site supervisors to understand.
+
+The data had to be accurate enough for engineers to trust.
+
+The insights had to be actionable enough for project managers to act on.
+
+## The Hackathon Leap
+
+When Honeylet told me about VerdePM, I knew immediately that this project had potential far beyond a classroom.
+
+We decided to take it further.
+
+We entered competitions. Pitch events. Hackathons.
+
+Each one pushed the project in unexpected directions.
+
+At one hackathon, we met industry professionals who gave us feedback that completely changed how we thought about the platform. They didn't just want to see data—they wanted to understand what it meant.
+
+That feedback led us to rethink VerdePM's core value proposition.
+
+Instead of being a passive monitoring tool, we transformed it into something more ambitious: a platform that could not only measure environmental metrics but also provide actionable recommendations for reducing a site's footprint.
+
+Instead of just showing numbers on a dashboard, VerdePM would tell you exactly where you could improve and how.
+
+That pivot turned out to be the breakthrough we needed.
+
+## From Competition to Real Deployment
+
+Winning competitions felt great.
+
+Seeing VerdePM deployed on actual construction sites felt completely different.
+
+The transition from hackathon project to real-world tool wasn't smooth. There were technical challenges we hadn't anticipated during the competition rounds.
+
+Sensor calibration issues.
+
+Data accuracy problems.
+
+Integration hurdles with existing construction management software.
+
+But the core idea held up under pressure.
+
+Construction teams began using VerdePM to monitor their energy consumption in real time. They could see which equipment was drawing the most power. They could identify patterns in water usage. They could track waste disposal and find opportunities to reduce their environmental footprint.
+
+And most importantly, they started making changes based on what the data showed them.
+
+That's when we knew VerdePM was more than just a project.
+
+It was a solution.
+
+## What VerdePM Does Today
+
+At its core, VerdePM is a sustainability monitoring platform built specifically for the construction industry.
+
+It tracks key environmental metrics across four major areas:
+
+- **Carbon emissions** — monitoring CO₂ output from equipment and operations
+- **Energy consumption** — tracking electricity usage across the site
+- **Water usage** — measuring consumption and identifying reduction opportunities
+- **Waste management** — documenting disposal patterns and improvement areas
+
+The platform uses IoT sensors placed throughout construction sites to collect data continuously. That information is processed and presented through an intuitive dashboard that site managers can access at any time.
+
+The result is a real-time picture of a construction site's environmental impact—along with clear recommendations for how to reduce it.
+
+## Looking Forward
+
+VerdePM is still growing.
+
+Every new construction site that adopts the platform teaches us something new about the challenges of sustainability monitoring.
+
+Every piece of feedback pushes us to make the platform more useful.
+
+What started as a college capstone project has evolved into a tool that's actually making a difference. Construction companies are using data from VerdePM to reduce their carbon footprint, cut energy costs, and operate more responsibly.
+
+For Honeylet, that's the real victory.
+
+Not the awards.
+
+Not the recognition.
+
+But the knowledge that something she built in a classroom is now helping construction sites around the country become more sustainable.
+
+That's what building for impact really looks like.`,
 	},
 	{
 		title: "From Chaos to BatchMail: How We Built Our Own Email Automation System for Arduino Day Philippines 2026",
@@ -109,11 +186,8 @@ export const posts: BlogPost[] = [
 		labelColor: "#7c3aed",
 		initials: "JMR",
 		slug: "from-chaos-to-batchmail",
-		content: `# From Chaos to BatchMail: How We Built Our Own Email Automation System for Arduino Day Philippines 2026
-
-*By Jhered Miguel Republica · Jul 17, 2026*
-
-When people attend an event, they usually only see the polished side of things—the registration forms, confirmation emails, reminders, certificates, and thank-you messages. Everything seems to arrive exactly when it's supposed to.
+		image: "/featured/batchmail.png",
+		content: `When people attend an event, they usually only see the polished side of things—the registration forms, confirmation emails, reminders, certificates, and thank-you messages. Everything seems to arrive exactly when it's supposed to.
 
 What they don't see is the amount of work happening behind the scenes.
 
@@ -283,4 +357,4 @@ Ours started with necessity.
 
 And sometimes, that's exactly what innovation looks like.`,
 	},
-];
+].sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime());

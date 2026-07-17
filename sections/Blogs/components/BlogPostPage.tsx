@@ -39,6 +39,14 @@ export default function BlogPostPage({
 					</span>
 				</div>
 
+				{post.image && (
+					<img
+						src={post.image}
+						alt={post.title}
+						className="w-full rounded-2xl mb-10 max-h-[400px] object-cover"
+					/>
+				)}
+
 				<hr className="border-t border-[rgba(0,0,0,0.06)] mb-10" />
 
 				<div
