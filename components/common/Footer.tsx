@@ -8,7 +8,7 @@ const pages = [
 ];
 
 const connect = [
-	{ label: "hello@alania.studio", href: "mailto:hello@alania.studio" },
+	{ label: "agama@gmail.com", href: "mailto:agama@gmail.com" },
 	{ label: "Instagram", href: "https://www.instagram.com" },
 	{ label: "Behance", href: "https://www.behance.net" },
 ];
@@ -70,7 +70,7 @@ export default function Footer() {
 			<div className="footer-divider" aria-hidden="true" />
 
 			<div className="footer-bottom">
-				<p>© 2024 ALANIA STUDIO. ALL RIGHTS RESERVED.</p>
+				<p>© 2026 AGAMA . ALL RIGHTS RESERVED.</p>
 				<div className="footer-bottom-links">
 					<Link href="/privacy">PRIVACY POLICY</Link>
 					<Link href="/terms">TERMS</Link>

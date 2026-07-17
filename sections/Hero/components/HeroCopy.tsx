@@ -13,7 +13,7 @@ export default function HeroCopy() {
 				Hardware, software, and systems engineering — from prototype to production.
 			</p>
 
-			<a className="hero-start-button hero-anim hero-anim--btn" href="#">
+			<a className="hero-start-button hero-anim hero-anim--btn" href="/contact">
 				<Image
 					src="/icons/megaphone_icon.png"
 					alt="Megaphone"

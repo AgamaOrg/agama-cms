@@ -32,7 +32,7 @@ export default function Services() {
           </ol>
 
           <div className="mt-12 flex justify-center lg:mt-16">
-            <Button className="px-7 py-3 text-[0.58rem] tracking-[0.42em]" type="button">
+            <Button href="/projects" className="px-7 py-3 text-[0.58rem] tracking-[0.42em]">
               SEE ALL SERVICES
             </Button>
           </div>

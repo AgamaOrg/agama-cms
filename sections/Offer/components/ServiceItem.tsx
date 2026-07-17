@@ -10,7 +10,7 @@ type ServiceItemProps = {
 export default function ServiceItem({ service, index }: ServiceItemProps) {
 	const isImageLeft = service.imagePosition === "left";
 	return (
-		<li className={`sr-child sr-child--${index + 2}`}>
+		<li className={`sr-child sr-child--${index + 2} group`}>
 			<div className={`offer-service-grid ${isImageLeft ? "offer-service-grid--flip" : ""}`}>
 				<div className="offer-service-copy">
 					<p className="offer-service-number">{service.number}</p>
@@ -29,7 +29,7 @@ export default function ServiceItem({ service, index }: ServiceItemProps) {
 							alt={service.media.alt}
 							fill
 							sizes="(min-width: 1024px) 38vw, 100vw"
-							className={`object-cover grayscale ${index === 0 ? "object-[center_35%]" : index === 1 ? "object-[center_40%]" : "object-[center_30%]"}`}
+							className={`object-cover grayscale transition duration-300 group-hover:grayscale-0 ${index === 0 ? "object-[center_35%]" : index === 1 ? "object-[center_40%]" : "object-[center_30%]"}`}
 						/>
 					</MediaFrame>
 				</div>
