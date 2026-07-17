@@ -20,8 +20,8 @@ export const services: ServiceRow[] = [
 		description:
 			"We build tools that remove repetitive work from real operations — from bulk mailing systems to auto-generated event certificates and DP blast generators. Built for speed, not spectacle.",
 		media: {
-			src: "/placeholder-1.jpg",
-			alt: "Automation Systems placeholder",
+			src: "/featured/auto.jpg",
+			alt: "Automation Systems image",
 		},
 		imagePosition: "right",
 	},
@@ -32,7 +32,7 @@ export const services: ServiceRow[] = [
 			"From biometric hardware integration to full event infrastructure — we handled registration systems for Arduino Day PH 2026 (thousands of live registrants) and enterprise merch storefronts.",
 		imagePosition: "left",
 		media: {
-			src: "/placeholder-2.jpg",
+			src: "/featured/events.jpg",
 			alt: "Hardware & Event Systems placeholder",
 		},
 	},
@@ -42,7 +42,7 @@ export const services: ServiceRow[] = [
 		description:
 			"Verde is our answer to a real industry gap: automatic ESG tracking and reporting for the construction sector, born out of thesis research and built for real-world deployment.",
 		media: {
-			src: "/placeholder-3.jpg",
+			src: "/featured/st.jpeg",
 			alt: "Sustainability Tech placeholder",
 		},
 		imagePosition: "right",

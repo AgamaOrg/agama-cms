@@ -30,7 +30,7 @@ export default function ContactGreet() {
 				</h2>
 
 				<p className="contact-greet-email sr-child sr-child--3">
-					say hello at <a href="mailto:anongemail@gmail.com">anongemail@gmail.com</a>
+					say hello at <a href="mailto:anongemail@gmail.com">agama@gmail.com</a>
 				</p>
 			</div>
 		</section>

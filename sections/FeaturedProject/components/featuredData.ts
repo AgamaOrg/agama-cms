@@ -6,9 +6,9 @@ export type FeaturedProjectItem = {
 };
 
 export const featuredItems: FeaturedProjectItem[] = [
-	{ id: 1, title: "Project One", src: "/featured/verde.png", size: "large" },
-	{ id: 2, title: "Project Two", src: "/featured/verde.png", size: "small" },
-	{ id: 3, title: "Project Three", src: "/featured/verde.png", size: "medium" },
+	{ id: 1, title: "Arduino Day PH Website", src: "/featured/ADPHWebsite.png", size: "large" },
+	{ id: 2, title: "Verde", src: "/featured/verde.png", size: "small" },
+	{ id: 3, title: "FrameIt", src: "/featured/frameit.png", size: "medium" },
 ];
 
 export const featuredEyebrow = "FEATURED PROJECTS";
