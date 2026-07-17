@@ -1,6 +1,6 @@
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/common/Footer";
-import type { BlogPost } from "./postsData";
+import type { BlogPost } from "../data/types";
 
 export default function BlogPostPage({
 	post,

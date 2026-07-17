@@ -2,9 +2,9 @@
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import BlogCard from "./BlogCard";
-import { posts } from "./postsData";
+import type { BlogPost } from "../data/types";
 
-export default function PostList({ activeCategory }: { activeCategory?: string }) {
+export default function PostList({ posts, activeCategory }: { posts: BlogPost[]; activeCategory?: string }) {
 	const [sectionRef, isRevealed] = useScrollReveal<HTMLElement>();
 
 	const filteredPosts =

@@ -5,15 +5,15 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/common/Footer";
 import BlogHero from "./components/Hero";
 import PostList from "./components/PostList";
-import { posts } from "./components/postsData";
+import type { BlogPost } from "./data/types";
 
-export default function Blogs() {
+export default function Blogs({ posts }: { posts: BlogPost[] }) {
 	const [activeCategory, setActiveCategory] = useState("All");
 
 	const categories = useMemo(() => {
 		const cats = new Set(posts.map((p) => p.category));
 		return ["All", ...Array.from(cats)];
-	}, []);
+	}, [posts]);
 
 	return (
 		<main className="bg-[#fcf9f8] text-[color:var(--foreground)]">
@@ -25,7 +25,7 @@ export default function Blogs() {
 				onCategoryChange={setActiveCategory}
 				categories={categories}
 			/>
-			<PostList activeCategory={activeCategory} />
+			<PostList posts={posts} activeCategory={activeCategory} />
 			<Footer />
 		</main>
 	);

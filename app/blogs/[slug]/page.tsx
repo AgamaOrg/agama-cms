@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import { posts } from "@/sections/Blogs/components/postsData";
+import { loadPosts } from "@/sections/Blogs/data/loadPosts";
 import BlogPostPage from "@/sections/Blogs/components/BlogPostPage";
+
+const posts = loadPosts();
 
 export default async function BlogPostRoute({
 	params,

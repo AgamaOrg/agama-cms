@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { BlogPost } from "./postsData";
+import type { BlogPost } from "../data/types";
 
 function CardDots({ color }: { color: string }) {
 	return (
