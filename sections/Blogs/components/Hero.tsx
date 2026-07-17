@@ -2,7 +2,15 @@
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-export default function BlogHero() {
+export default function BlogHero({
+	activeCategory,
+	onCategoryChange,
+	categories,
+}: {
+	activeCategory: string;
+	onCategoryChange: (category: string) => void;
+	categories: string[];
+}) {
 	const [ref, isRevealed] = useScrollReveal<HTMLElement>();
 
 	return (
@@ -32,17 +40,17 @@ export default function BlogHero() {
 				</div>
 
 				<div className="blog-hero-categories sr-child sr-child--4" role="group" aria-label="Filter by category">
-					{["All", "Photography", "Design", "Branding", "Process", "Insights"].map(
-						(cat) => (
-							<button
-								key={cat}
-								type="button"
-								className={`blog-hero-chip${cat === "All" ? " blog-hero-chip--active" : ""}`}
-							>
-								{cat}
-							</button>
-						),
-					)}
+					{categories.map((cat) => (
+						<button
+							key={cat}
+							type="button"
+							className={`blog-hero-chip${cat === activeCategory ? " blog-hero-chip--active" : ""}`}
+							onClick={() => onCategoryChange(cat)}
+							aria-pressed={cat === activeCategory}
+						>
+							{cat}
+						</button>
+					))}
 				</div>
 			</div>
 		</section>
