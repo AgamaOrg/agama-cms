@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import ProjectCard from "@/components/ui/ProjectCard";
 
-type Category = "All" | "Website" | "System" | "Interface";
+type Category = "All" | "Website" | "System" | "Automation";
 
 interface Project {
   id: number;
@@ -18,51 +18,34 @@ const projects: Project[] = [
     id: 1,
     title: "Agama CMS",
     category: "System",
-    src: "/featured/verde.png",
+    src: "/featured/agamaproj.png",
   },
 
   {
     id: 2,
-    title: "Client Portal",
+    title: "FrameIt",
     category: "Website",
-    src: "/featured/verde.png",
+    src: "/featured/frameit.png",
   },
   {
     id: 3,
-    title: "Operations Dashboard",
+    title: "Verde",
     category: "System",
     src: "/featured/verde.png",
   },
   {
     id: 4,
-    title: "Launch Microsite",
+    title: "Arduino Day PH Website",
     category: "Website",
-    src: "/featured/verde.png",
+    src: "/featured/ADPHWebsite.png",
   },
   {
     id: 5,
-    title: "Content Engine",
+    title: "Batchmail",
     category: "System",
-    src: "/featured/verde.png",
+    src: "/featured/batchmail.png",
   },
-  {
-    id: 6,
-    title: "Landing Page Kit",
-    category: "Website",
-    src: "/featured/verde.png",
-  },
-  {
-    id: 7,
-    title: "Admin Console",
-    category: "System",
-    src: "/featured/verde.png",
-  },
-  {
-    id: 8,
-    title: "Design System",
-    category: "Interface",
-    src: "/featured/verde.png",
-  },
+ 
 ];
 
 

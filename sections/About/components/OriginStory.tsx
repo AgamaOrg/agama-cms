@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const originLabel = "Origin story";
-const originTitle = "Where rhythm meets geometry.";
+const originTitle = "Where adaptability meets engineering.";
 const originParagraphs = [
-	"Founded as a small collective of visual storytellers and digital builders, Agama grows from a belief that strong brands feel intentional before they feel loud.",
-	"Each layout is shaped with restraint, measured contrast, and a pace that lets ideas breathe long enough to be remembered.",
+	"Agama takes its name from the lizard — a creature built to adjust, survive, and thrive across shifting environments. Founded by a small team of builders who move fluidly between code, circuits, and design, Agama grew from a simple belief: real problems don't stay in one lane, so neither should the people solving them.",
+	"Each system we build is shaped by the same instinct — read the environment, adapt the approach, and deliver something that actually works in the real world.",
 ];
 
 export default function OriginStory() {
@@ -24,8 +24,8 @@ export default function OriginStory() {
 					<div className="absolute -left-8 bottom-4 -z-10 h-40 w-40 rounded-full bg-[color:var(--accent-green)]/20 blur-3xl sm:h-48 sm:w-48" />
 					<div className="relative aspect-[1.15] w-[min(100%,420px)] overflow-hidden rounded-[28px] bg-[#ebe7df] shadow-[0_18px_40px_rgba(32,33,36,0.1)] lg:w-[min(100%,470px)]">
 						<Image
-							src="/placeholder-2.jpg"
-							alt="Placeholder image for the Agama origin story section"
+							src="/meet-the-team/agama.jpg"
+							alt="Agama team photo"
 							fill
 							sizes="(max-width: 1024px) 100vw, 470px"
 							className="object-cover object-center"
