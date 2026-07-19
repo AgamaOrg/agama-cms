@@ -7,21 +7,21 @@ const valuesTitle = "Our DNA";
 const values = [
 	{
 		number: "01.",
-		title: "Simplicity",
+		title: "Adaptability",
 		description:
-			"We cut through the noise with clean spacing, restrained palettes, and layouts that make the message feel immediate.",
+			"We move across software, hardware, and game systems without losing focus. No single tool defines us — the problem does.",
 	},
 	{
 		number: "02.",
-		title: "Intent",
+		title: "Precision",
 		description:
-			"Every detail is chosen to support the story, from hierarchy and rhythm to the smallest interactive moment.",
+			"Every system we ship is built with intent, from architecture down to the smallest interaction, because reliability isn't optional in the systems we build.",
 	},
 	{
 		number: "03.",
 		title: "Connection",
 		description:
-			"We design for clarity that people can feel quickly, so the experience stays personal, warm, and memorable.",
+			"We build for real use — automation that saves hours, hardware that runs live events, systems that people actually depend on.",
 	},
 ];
 
