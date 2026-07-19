@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import ProjectCard from "@/components/ui/ProjectCard";
 
-type Category = "All" | "Website" | "System" | "Automation";
+type Category = "All" | "Website" | "System" | "Automation" | "Interface";
 
 interface Project {
   id: number;
