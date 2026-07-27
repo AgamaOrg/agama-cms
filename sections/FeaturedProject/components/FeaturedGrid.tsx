@@ -19,6 +19,7 @@ export default function FeaturedGrid({ items }: FeaturedGridProps) {
 									title={item.title}
 									src={item.src}
 									variant={item.size === "large" ? "wide" : "default"}
+									href="/projects"
 									priority={item.id === 1 && groupIndex === 0}
 									sizes={item.size === "large" ? "(min-width:1024px) 60vw, 100vw" : "(max-width:640px) 100vw, 50vw"}
 									interactive={groupIndex === 0}
